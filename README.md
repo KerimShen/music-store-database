@@ -22,8 +22,8 @@ The model was designed in Oracle SQL Developer Data Modeler.
 | `sql/01_create_tables.sql` | DDL: tables, primary and foreign keys |
 | `sql/02_sample_data.sql` | Sample data (15 products, 30 sales, 53 sale items) |
 | `sql/03_reports.sql` | Searches and reports (JOIN, WHERE, ORDER BY, GROUP BY, top-N with ROWNUM) |
-| `sql/04_plsql.sql` | Trigger that checks and reduces stock on each sale; procedure `add_sale` |
-| `sql/05_plsql_tests.sql` | Tests for the trigger and the procedure (rolled back at the end) |
+| `sql/04_plsql.sql` | Trigger that checks and reduces stock on each sale; procedure `add_sale`; cursor-based report `client_sales_report` |
+| `sql/05_plsql_tests.sql` | Tests for the trigger and the procedures (sales are rolled back) |
 | `sql/00_reset_data.sql` | Deletes all rows so the sample data can be reloaded |
 
 ## How to run

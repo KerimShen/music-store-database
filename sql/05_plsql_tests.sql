@@ -16,3 +16,6 @@ SELECT * FROM Sales_items WHERE sales_ID_Sales = 31;
 SELECT available_quantity FROM Available_Product WHERE ID_Available_Product = 10;  -- reduced by 2
 
 ROLLBACK;
+
+-- Test 3: cursor report for client 1 (Ivan Petrov)
+EXEC client_sales_report(1);

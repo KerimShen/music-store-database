@@ -1,5 +1,5 @@
 -- =============================================
--- MUSIC STORE - 04 PL/SQL (triggers, procedures)
+-- MUSIC STORE - 04 PL/SQL (trigger, procedures, cursor)
 -- Run after 01_create_tables.sql
 -- =============================================
 
@@ -48,5 +48,38 @@ EXCEPTION
     WHEN OTHERS THEN
         ROLLBACK;
         DBMS_OUTPUT.PUT_LINE('Sale failed: ' || SQLERRM);
+END;
+/
+
+
+-- Procedure with a cursor: prints every item a client bought (sorted by date)
+-- and the total amount the client spent.
+CREATE OR REPLACE PROCEDURE client_sales_report (p_client_id IN INTEGER) AS
+    CURSOR c_sales IS
+        SELECT s.sales_date, p.product_title, si.quantity_per_items, ap.unit_price
+        FROM sales s
+        JOIN Sales_items si       ON si.sales_ID_Sales = s.ID_Sales
+        JOIN Available_Product ap ON si.ID_Available_Product = ap.ID_Available_Product
+        JOIN m_product p          ON ap.m_product_ID_Product = p.ID_Product
+        WHERE s.client_ID_Client = p_client_id
+        ORDER BY s.sales_date;
+
+    v_row   c_sales%ROWTYPE;
+    v_total NUMBER(10,2) := 0;
+BEGIN
+    OPEN c_sales;
+    LOOP
+        FETCH c_sales INTO v_row;
+        EXIT WHEN c_sales%NOTFOUND;
+
+        DBMS_OUTPUT.PUT_LINE(TO_CHAR(v_row.sales_date, 'DD.MM.YYYY') || ' | ' ||
+                             v_row.product_title || ' | ' ||
+                             v_row.quantity_per_items || ' x ' || v_row.unit_price);
+
+        v_total := v_total + v_row.quantity_per_items * v_row.unit_price;
+    END LOOP;
+    CLOSE c_sales;
+
+    DBMS_OUTPUT.PUT_LINE('Total spent: ' || v_total);
 END;
 /
