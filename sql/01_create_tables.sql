@@ -46,7 +46,7 @@ CREATE TABLE client
      client_block         VARCHAR2 (35) , 
      client_floor         VARCHAR2 (35) , 
      client_entrance      VARCHAR2 (35) , 
-     client_aparment      VARCHAR2 (35) , 
+     client_apartment      VARCHAR2 (35) , 
      Street_ID_Street     INTEGER  NOT NULL 
     ) 
 ;

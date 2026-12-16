@@ -50,10 +50,10 @@ INSERT INTO Position (ID_Position, position_name) VALUES (2, 'Cashier');
 INSERT INTO Position (ID_Position, position_name) VALUES (3, 'Sales Assistant');
 
 -- Client
-INSERT INTO client (ID_Client, client_name, client_phone, client_street_number, client_block, client_floor, client_entrance, client_aparment, Street_ID_Street) VALUES (1, 'Ivan Petrov', '0888123456', '15', '102', '3', 'A', '12', 1);
-INSERT INTO client (ID_Client, client_name, client_phone, client_street_number, client_block, client_floor, client_entrance, client_aparment, Street_ID_Street) VALUES (2, 'Maria Ivanova', '0899234567', '1', '5', '2', 'B', '7', 2);
-INSERT INTO client (ID_Client, client_name, client_phone, client_street_number, client_block, client_floor, client_entrance, client_aparment, Street_ID_Street) VALUES (3, 'Georgi Dimitrov', '0877345678', '22', '14', '5', 'A', '25', 3);
-INSERT INTO client (ID_Client, client_name, client_phone, client_street_number, client_block, client_floor, client_entrance, client_aparment, Street_ID_Street) VALUES (4, 'Ahmet Yilmaz', '0886456789', '8', '3', '1', 'C', '4', 4);
+INSERT INTO client (ID_Client, client_name, client_phone, client_street_number, client_block, client_floor, client_entrance, client_apartment, Street_ID_Street) VALUES (1, 'Ivan Petrov', '0888123456', '15', '102', '3', 'A', '12', 1);
+INSERT INTO client (ID_Client, client_name, client_phone, client_street_number, client_block, client_floor, client_entrance, client_apartment, Street_ID_Street) VALUES (2, 'Maria Ivanova', '0899234567', '1', '5', '2', 'B', '7', 2);
+INSERT INTO client (ID_Client, client_name, client_phone, client_street_number, client_block, client_floor, client_entrance, client_apartment, Street_ID_Street) VALUES (3, 'Georgi Dimitrov', '0877345678', '22', '14', '5', 'A', '25', 3);
+INSERT INTO client (ID_Client, client_name, client_phone, client_street_number, client_block, client_floor, client_entrance, client_apartment, Street_ID_Street) VALUES (4, 'Ahmet Yilmaz', '0886456789', '8', '3', '1', 'C', '4', 4);
 
 -- Employee
 INSERT INTO Employee (ID_Employee, employee_name, employee_phone, Position_ID_Position) VALUES (1, 'Nikolay Georgiev', '0888111222', 1);
